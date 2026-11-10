@@ -35,7 +35,7 @@ export function Dashboard() {
           </div>
         </Panel>
         <Panel title="المبيعات خلال 7 أيام">
-          <div className="h-48"><ResponsiveContainer><BarChart data={week}><XAxis dataKey="d" fontSize={11} reversed /><YAxis fontSize={11} orientation="right" /><Tooltip /><Bar dataKey="v" name="المبيعات" fill="var(--chart-1)" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div>
+          <div className="h-48"><ResponsiveContainer><BarChart data={week}><XAxis dataKey="d" fontSize={11} /><YAxis fontSize={11} orientation="right" /><Tooltip /><Bar dataKey="v" name="المبيعات" fill="var(--chart-1)" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div>
         </Panel>
       </div>
       <Panel title="المنتجات الأكثر مبيعاً" className="mt-5">
