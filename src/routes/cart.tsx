@@ -28,7 +28,7 @@ function CartPage() {
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [couponErr, setCouponErr] = useState("");
   const [payment, setPayment] = useState<Order["payment"]>("cod");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "phone" | "email" | "governorate" | "area" | "address", string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
 
@@ -48,7 +48,7 @@ function CartPage() {
     if (submitting) return;
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
-    const errs: Record<string, string> = {};
+    const errs: Partial<Record<"name" | "phone" | "email" | "governorate" | "area" | "address", string>> = {};
     if (v("name").length < 3) errs.name = "يرجى إدخال الاسم بالكامل";
     if (!/^\+?[0-9\s]{10,15}$/.test(v("phone"))) errs.phone = "رقم الهاتف غير صحيح";
     if (v("email") && !/^\S+@\S+\.\S+$/.test(v("email"))) errs.email = "البريد الإلكتروني غير صحيح";
@@ -186,7 +186,7 @@ function Row({ k, v }: { k: string; v: number }) { return <div className="flex j
 function Card({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return <section className="rounded-2xl border border-border bg-card p-5 shadow-card"><h2 className="mb-4 flex items-center gap-2 text-lg font-extrabold"><span className="text-gold [&_svg]:h-5 [&_svg]:w-5">{icon}</span>{title}</h2>{children}</section>;
 }
-function F({ label, err, full, children }: { label: string; err?: string; full?: boolean; children: React.ReactNode }) {
+function F({ label, err, full, children }: { label: string; err?: string | undefined; full?: boolean; children: React.ReactNode }) {
   return <label className={`block ${full ? "sm:col-span-2" : ""}`}><span className="mb-1.5 block text-sm font-bold">{label}</span>{children}{err && <span role="alert" className="mt-1 block text-xs text-destructive">⚠ {err}</span>}</label>;
 }
 function Stepper({ step }: { step: number }) {

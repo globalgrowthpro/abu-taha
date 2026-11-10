@@ -24,8 +24,8 @@ function BranchesPage() {
   const [city, setCity] = useState<"cairo" | "giza">("cairo");
   const { branchId, setBranchId } = useStore();
   const list = branches.filter((b) => b.city === city);
-  const [sel, setSel] = useState(list[0].id);
-  const focus = branches.find((b) => b.id === sel) ?? list[0];
+  const [sel, setSel] = useState(list[0]!.id);
+  const focus = branches.find((b) => b.id === sel) ?? branches[0]!;
   const d = 0.06;
   const bbox = `${focus.lng - d},${focus.lat - d},${focus.lng + d},${focus.lat + d}`;
   return (

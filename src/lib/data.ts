@@ -93,11 +93,11 @@ const mk = (id: string, customer: string, total: number, payment: Order["payment
 });
 const it = (p: Product, qty = 1): OrderItem => ({ productId: p.id, name: p.name, image: p.image, variant: p.unit, unitPrice: p.price, qty });
 export const seedOrders: Order[] = [
-  mk("12584", "أحمد محمود", 320, "cod", "ميدان الجيزة", "new", 11, 20, [it(products[1])]),
-  mk("12583", "سارة علي", 780, "card", "الجيزة", "preparing", 10, 55, [it(products[0]), it(products[2])]),
-  mk("12582", "محمد حسن", 520, "cod", "القاهرة", "delivering", 10, 40, [it(products[0])]),
-  mk("12581", "هبة إبراهيم", 1200, "wallet", "ميدان الجيزة", "done", 9, 30, [it(products[0]), it(products[1]), it(products[3])]),
-  mk("12580", "محمود سعيد", 450, "cod", "القاهرة", "done", 9, 10, [it(products[3])]),
+  mk("12584", "أحمد محمود", 320, "cod", "ميدان الجيزة", "new", 11, 20, [it(products[1]!)]),
+  mk("12583", "سارة علي", 780, "card", "الجيزة", "preparing", 10, 55, [it(products[0]!), it(products[2]!)]),
+  mk("12582", "محمد حسن", 520, "cod", "القاهرة", "delivering", 10, 40, [it(products[0]!)]),
+  mk("12581", "هبة إبراهيم", 1200, "wallet", "ميدان الجيزة", "done", 9, 30, [it(products[0]!), it(products[1]!), it(products[3]!)]),
+  mk("12580", "محمود سعيد", 450, "cod", "القاهرة", "done", 9, 10, [it(products[3]!)]),
 ];
 
 export const customers = [
