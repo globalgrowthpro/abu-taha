@@ -16,6 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        gold: "bg-gold-grad text-brown-deep font-bold shadow-gold border border-gold/40 rounded-full hover:brightness-105",
+        brown: "bg-brown-grad text-brown-foreground font-bold shadow-card rounded-xl hover:brightness-110",
+        cream: "bg-card text-brown font-bold border border-border shadow-card rounded-full hover:bg-secondary",
+        whatsapp: "bg-whatsapp text-success-foreground font-bold rounded-full hover:brightness-110",
       },
       size: {
         default: "h-9 px-4 py-2",
