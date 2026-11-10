@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 
 type S = { q?: string | undefined; cat?: string | undefined };
 export const Route = createFileRoute("/products")({
-  validateSearch: (s: Record<string, unknown>): S => ({ q: typeof s.q === "string" ? s.q : undefined, cat: typeof s.cat === "string" ? s.cat : undefined }),
+  validateSearch: (s: Record<string, unknown>): S => ({ q: typeof s["q"] === "string" ? s["q"] : undefined, cat: typeof s["cat"] === "string" ? s["cat"] : undefined }),
   head: () => ({
     meta: [
       { title: "المنتجات | أبو طه للحلويات" },

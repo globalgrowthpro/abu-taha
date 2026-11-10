@@ -32,7 +32,7 @@ export function PageBanner({ image, title, subtitle, icon }: { image: string; ti
   );
 }
 
-export function CategoryStrip({ active, onSelect }: { active?: string; onSelect?: (id: string) => void }) {
+export function CategoryStrip({ active, onSelect }: { active?: string | undefined; onSelect?: (id: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (d: number) => ref.current?.scrollBy({ left: d * 200, behavior: "smooth" });
   return (
