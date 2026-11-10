@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shop data (products, branches, coupons, sample orders) lives in `src/lib/data.ts`; cart/favorites/orders/admin edits persist in browser storage via `src/lib/store.tsx` — single place to swap for a real backend later.
+- `/admin/*` renders without the shop header/footer (switch in `__root.tsx`); admin menu visibility is driven by the role list in `src/routes/admin.tsx`.
