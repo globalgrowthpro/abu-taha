@@ -2,9 +2,11 @@ import { createContext, useContext, useEffect, useRef, useState, type Context, t
 import { products as seedProducts, seedOrders, type Order, type OrderStatus, type Product } from "./data";
 
 export type CartItem = { key: string; productId: string; name: string; image: string; variant: string; unitPrice: number; qty: number };
+export type Customer = { name: string; phone: string; email: string };
+export type Address = { id: string; label: string; area: string; details: string; isDefault: boolean };
 export type AuditEntry = { at: string; by: string; action: string };
 
-type State = { cart: CartItem[]; favorites: string[]; orders: Order[]; products: Product[]; audit: AuditEntry[]; branchId: string };
+type State = { cart: CartItem[]; favorites: string[]; orders: Order[]; products: Product[]; audit: AuditEntry[]; branchId: string; user: Customer | null; addresses: Address[] };
 
 type Ctx = State & {
   addToCart: (item: Omit<CartItem, "key"> & { key?: string }) => void;
@@ -17,6 +19,11 @@ type Ctx = State & {
   updateProduct: (id: string, patch: Partial<Product>) => void;
   addProduct: (p: Product) => void;
   setBranchId: (id: string) => void;
+  login: (u: Customer) => void;
+  logout: () => void;
+  addAddress: (a: Omit<Address, "id" | "isDefault">) => void;
+  removeAddress: (id: string) => void;
+  setDefaultAddress: (id: string) => void;
   cartCount: number;
 };
 
@@ -27,7 +34,7 @@ const StoreCtx = (g.__abutahaStoreCtx ??= createContext<Ctx | null>(null));
 const KEY = "abutaha-store-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<State>({ cart: [], favorites: [], orders: seedOrders, products: seedProducts, audit: [], branchId: "tahrir" });
+  const [state, setState] = useState<State>({ cart: [], favorites: [], orders: seedOrders, products: seedProducts, audit: [], branchId: "tahrir", user: null, addresses: [] });
   const loaded = useRef(false);
   useEffect(() => {
     try {
@@ -68,6 +75,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     updateProduct: (id, patch) => setState((s) => ({ ...s, products: s.products.map((p) => (p.id === id ? { ...p, ...patch } : p)), audit: log(s, `تعديل المنتج ${id}`) })),
     addProduct: (p) => setState((s) => ({ ...s, products: [...s.products, p], audit: log(s, `إضافة المنتج ${p.name}`) })),
     setBranchId: (branchId) => setState((s) => ({ ...s, branchId })),
+    login: (user) => setState((s) => ({ ...s, user })),
+    logout: () => setState((s) => ({ ...s, user: null })),
+    addAddress: (a) => setState((s) => ({ ...s, addresses: [...s.addresses, { ...a, id: String(Date.now()), isDefault: s.addresses.length === 0 }] })),
+    removeAddress: (id) => setState((s) => {
+      const rest = s.addresses.filter((x) => x.id !== id);
+      if (rest.length && !rest.some((x) => x.isDefault)) rest[0] = { ...rest[0]!, isDefault: true };
+      return { ...s, addresses: rest };
+    }),
+    setDefaultAddress: (id) => setState((s) => ({ ...s, addresses: s.addresses.map((x) => ({ ...x, isDefault: x.id === id })) })),
   };
   return <StoreCtx.Provider value={ctx}>{children}</StoreCtx.Provider>;
 }
