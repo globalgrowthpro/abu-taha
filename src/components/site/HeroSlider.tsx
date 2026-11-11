@@ -175,7 +175,7 @@ export function HeroSlider() {
         <ChevronLeft />
       </button>
 
-      <div className="container-site absolute inset-x-0 bottom-7 z-10 flex justify-center gap-1 md:justify-start">
+      <div className="container-site absolute inset-x-0 bottom-7 z-10 flex justify-center gap-1 md:justify-end">
         {slides.map((s, idx) => (
           <button
             key={s.label}
