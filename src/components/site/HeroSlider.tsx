@@ -113,12 +113,13 @@ export function HeroSlider() {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+      onTouchStart={(e) => { const t = e.touches[0]; if (t) touchX.current = t.clientX; }}
       onTouchEnd={(e) => {
         const start = touchX.current;
         touchX.current = null;
-        if (start == null) return;
-        const dx = e.changedTouches[0].clientX - start;
+        const t = e.changedTouches[0];
+        if (start == null || !t) return;
+        const dx = t.clientX - start;
         if (Math.abs(dx) > 45) go(dx > 0 ? -1 : 1);
       }}
     >
