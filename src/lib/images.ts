@@ -1,5 +1,4 @@
-import logo from "@/assets/logo.jpg.asset.json";
-import logoDark from "@/assets/logo-dark.jpg.asset.json";
+import logo from "@/assets/logo-gold.webp.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import bannerProducts from "@/assets/banner-products.jpg.asset.json";
 import bannerBranches from "@/assets/banner-branches.jpg.asset.json";
@@ -28,7 +27,7 @@ import store3 from "@/assets/store3.jpg.asset.json";
 import giftBox from "@/assets/gift-box.jpg.asset.json";
 
 export const img = {
-  logo: logo.url, logoDark: logoDark.url, hero: hero.url,
+  logo: logo.url, logoDark: logo.url, hero: hero.url,
   bannerProducts: bannerProducts.url, bannerBranches: bannerBranches.url,
   catEastern: catEastern.url, catKunafa: catKunafa.url, catGateau: catGateau.url,
   catWestern: catWestern.url, catBiscuits: catBiscuits.url, catOffers: catOffers.url, catBasbousa: catBasbousa.url,

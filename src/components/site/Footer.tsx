@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="mt-8 rounded-t-[48px] border-t-4 border-gold bg-brown-grad text-brown-foreground">
       <div className="container-site flex flex-col items-center gap-6 py-6 md:flex-row md:justify-between">
-        <img src={img.logoDark} alt="أبو طه" className="h-20 w-auto rounded" />
+        <img src={img.logoDark} alt="أبو طه" className="h-16 w-auto" />
         <div className="flex flex-col items-center gap-3 text-[15px] md:flex-row md:gap-0" dir="ltr">
           <a href={`https://${contact.web}`} className="flex items-center gap-2 px-6"><Globe className="h-5 w-5 text-gold-light" />{contact.web}</a>
           <span className="hidden h-6 w-px bg-gold/50 md:block" />
