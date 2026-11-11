@@ -131,7 +131,7 @@ function Addresses() {
   const [f, setF] = useState({ label: "المنزل", area: "", details: "" });
   const add = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!f.area.trim() || !f.details.trim()) return toast.error("اكتب المنطقة والعنوان بالتفصيل");
+    if (!f.area.trim() || !f.details.trim()) { toast.error("اكتب المنطقة والعنوان بالتفصيل"); return; }
     addAddress(f); setF({ label: "المنزل", area: "", details: "" }); toast.success("تم حفظ العنوان");
   };
   return (
@@ -179,7 +179,7 @@ function Profile() {
   return (
     <>
       <h1 className="mb-6 text-3xl font-extrabold">الملف الشخصي</h1>
-      <form onSubmit={(e) => { e.preventDefault(); if (!/^01\d{9}$/.test(f.phone)) return toast.error("رقم الموبايل غير صحيح"); login(f); toast.success("تم حفظ البيانات"); }} className="grid max-w-xl gap-4 rounded-2xl border border-border bg-card p-6 shadow-card">
+      <form onSubmit={(e) => { e.preventDefault(); if (!/^01\d{9}$/.test(f.phone)) { toast.error("رقم الموبايل غير صحيح"); return; } login(f); toast.success("تم حفظ البيانات"); }} className="grid max-w-xl gap-4 rounded-2xl border border-border bg-card p-6 shadow-card">
         <label className="text-sm font-semibold">الاسم<input className={`${input} mt-1`} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
         <label className="text-sm font-semibold">رقم الموبايل<input dir="ltr" className={`${input} mt-1 text-right`} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
         <label className="text-sm font-semibold">البريد الإلكتروني<input type="email" className={`${input} mt-1`} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
