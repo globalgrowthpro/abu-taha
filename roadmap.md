@@ -1,0 +1,11 @@
+# Roadmap
+
+## Done
+- Store: home, products with filters, product details, 4-step cart and checkout, order tracking, branches, offers, contact, about, favorites, my orders with reorder
+- Dashboard: home, orders, products, stock, branches, customers, offers, reports, settings, 4 roles
+- Gold calligraphy logo in header, footer, dashboard sidebar, and browser tab icon
+
+## Open (waiting on you)
+- Real backend and login — orders and edits are saved only in each visitor's own browser today, and anyone can open the dashboard
+- Card payment — needs a payment provider connected before it can charge anyone
+- Real details — products, prices, branches, phone numbers and discount codes are still sample data

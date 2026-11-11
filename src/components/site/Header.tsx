@@ -30,7 +30,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="container-site flex items-center gap-4 py-2">
         <Link to="/" className="shrink-0" aria-label="أبو طه - الرئيسية">
-          <img src={img.logo} alt="أبو طه" className="h-14 w-auto mix-blend-multiply md:h-20" />
+          <img src={img.logo} alt="أبو طه" className="h-14 w-auto md:h-20" />
         </Link>
         <div className="flex flex-1 flex-col gap-2">
           <div className="flex items-center gap-3">
