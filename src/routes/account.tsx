@@ -167,7 +167,7 @@ function Favorites() {
     <>
       <h1 className="mb-6 text-3xl font-extrabold">المفضلة</h1>
       {list.length === 0 ? <Empty icon={Heart} text="لا توجد منتجات في المفضلة." /> : (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{list.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{list.map((p) => <ProductCard key={p.id} p={p} />)}</div>
       )}
     </>
   );
