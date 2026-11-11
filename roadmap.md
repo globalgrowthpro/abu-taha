@@ -4,6 +4,8 @@
 - Store: home, products with filters, product details, 4-step cart and checkout, order tracking, branches, offers, contact, about, favorites, my orders with reorder
 - Dashboard: home, orders, products, stock, branches, customers, offers, reports, settings, 4 roles
 - Gold calligraphy logo in header, footer, dashboard sidebar, and browser tab icon
+- Customer panel: sign in / register, my orders, addresses, favorites, profile, sign out
+- Home hero is now a 4-slide slider (auto-play, arrows, dots, swipe)
 
 ## Open (waiting on you)
 - Real backend and login — orders and edits are saved only in each visitor's own browser today, and anyone can open the dashboard
