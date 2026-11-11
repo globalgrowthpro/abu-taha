@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { CategoryStrip, FeaturesStrip, SectionTitle } from "@/components/site/Shared";
+import { HeroSlider } from "@/components/site/HeroSlider";
 import { ProductCard } from "@/components/site/ProductCard";
 import { img } from "@/lib/images";
 import { useStore } from "@/lib/store";
@@ -22,20 +23,7 @@ function Index() {
   const best = products.filter((p) => p.group === "eastern").slice(0, 4);
   return (
     <>
-      <section className="relative overflow-hidden bg-brown-deep">
-        <img src={img.hero} alt="تشكيلة حلويات أبو طه" className="absolute inset-y-0 left-0 h-full w-full object-cover md:w-[65%]" />
-        <div className="absolute inset-0 bg-hero-fade" />
-        <div className="container-site relative flex min-h-[340px] items-center py-10 md:min-h-[380px]">
-          <div className="max-w-md text-center md:text-right">
-            <h1 className="text-4xl font-extrabold leading-tight text-gold-light md:text-6xl">طعم أصيل<br />وجودة فاخرة</h1>
-            <p className="mt-4 text-lg text-brown-foreground md:text-xl">أشهى الحلويات الشرقية والغربية<br />بأجود المكونات وبكل حب</p>
-            <Button asChild variant="gold" size="lg" className="mt-6 h-12 px-12 text-lg">
-              <Link to="/products" search={{ q: undefined, cat: undefined }}>تسوق الآن</Link>
-            </Button>
-          </div>
-        </div>
-        <div className="absolute -bottom-8 left-0 right-0 h-12 rounded-t-[50%] border-t-4 border-gold bg-background" />
-      </section>
+      <HeroSlider />
       <CategoryStrip />
       <section className="container-site">
         <SectionTitle>الأكثر طلباً</SectionTitle>
