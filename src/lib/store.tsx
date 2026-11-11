@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type Context, type ReactNode } from "react";
 import { products as seedProducts, seedOrders, type Order, type OrderStatus, type Product } from "./data";
 
 export type CartItem = { key: string; productId: string; name: string; image: string; variant: string; unitPrice: number; qty: number };
@@ -20,7 +20,10 @@ type Ctx = State & {
   cartCount: number;
 };
 
-const StoreCtx = createContext<Ctx | null>(null);
+// A hot reload can load this module a second time in the same page. Keep one context
+// object per page so a provider from one copy still reaches consumers from the other.
+const g = globalThis as typeof globalThis & { __abutahaStoreCtx?: Context<Ctx | null> };
+const StoreCtx = (g.__abutahaStoreCtx ??= createContext<Ctx | null>(null));
 const KEY = "abutaha-store-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
