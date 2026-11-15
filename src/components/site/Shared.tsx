@@ -6,9 +6,9 @@ import { categories } from "@/lib/data";
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
     <div className="my-8 flex items-center justify-center gap-4">
-      <span className="h-px w-24 bg-gradient-to-l from-gold to-transparent md:w-40" /><span className="text-gold">◈</span>
-      <h2 className="text-2xl font-extrabold text-foreground md:text-3xl">{children}</h2>
-      <span className="text-gold">◈</span><span className="h-px w-24 bg-gradient-to-r from-gold to-transparent md:w-40" />
+      <span className="h-px min-w-0 max-w-24 flex-1 bg-gradient-to-l from-gold to-transparent md:max-w-40" /><span className="shrink-0 text-gold">◈</span>
+      <h2 className="shrink-0 whitespace-nowrap text-2xl font-extrabold text-foreground md:text-3xl">{children}</h2>
+      <span className="shrink-0 text-gold">◈</span><span className="h-px min-w-0 max-w-24 flex-1 bg-gradient-to-r from-gold to-transparent md:max-w-40" />
     </div>
   );
 }
