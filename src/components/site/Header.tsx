@@ -32,9 +32,9 @@ export function Header() {
         <Link to="/" className="shrink-0" aria-label="أبو طه - الرئيسية">
           <img src={img.logo} alt="أبو طه" className="h-14 w-auto md:h-20" />
         </Link>
-        <div className="flex flex-1 flex-col gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-center gap-3">
-            <form onSubmit={submit} className="relative mx-auto hidden w-full max-w-md md:block">
+            <form onSubmit={submit} className="relative mx-auto hidden min-w-0 w-full max-w-md md:block">
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"
                 className="h-10 w-full rounded-full border border-border bg-card px-5 pl-11 text-sm outline-none focus:ring-2 focus:ring-ring" />
               <button type="submit" aria-label="بحث" className="absolute left-3 top-1/2 -translate-y-1/2 text-brown"><Search className="h-5 w-5" /></button>

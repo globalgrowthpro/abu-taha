@@ -44,28 +44,28 @@ function BranchesPage() {
           </div>
         </div>
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {list.map((b) => (
-              <article key={b.id} onClick={() => setSel(b.id)} className={`flex cursor-pointer flex-col gap-4 rounded-2xl border bg-card p-4 shadow-card sm:flex-row ${sel === b.id ? "border-gold ring-2 ring-gold/30" : "border-border"}`}>
+              <article key={b.id} onClick={() => setSel(b.id)} className={`flex min-w-0 cursor-pointer flex-col gap-4 rounded-2xl border bg-card p-4 shadow-card sm:flex-row ${sel === b.id ? "border-gold ring-2 ring-gold/30" : "border-border"}`}>
                 <img src={b.image} alt={b.name} className="h-40 w-full rounded-xl object-cover sm:w-56" loading="lazy" />
                 <div className="flex-1 space-y-2 text-sm">
                   <h2 className="flex items-center gap-2 text-xl font-extrabold"><MapPin className="h-5 w-5 text-gold" />{b.name}</h2>
                   <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-gold" />{b.address}</p>
                   <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-gold" />{b.hours}</p>
                   <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-gold" /><span dir="ltr">{b.phone}</span></p>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    <Button asChild variant="cream" size="sm" className="h-10"><a href={`tel:${b.phone.replace(/\s/g, "")}`}><Phone /> اتصال</a></Button>
-                    <Button asChild variant="whatsapp" size="sm" className="h-10"><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle /> واتساب</a></Button>
-                    <Button asChild variant="gold" size="sm" className="h-10"><a href={b.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation /> الاتجاهات</a></Button>
-                    <Button variant={branchId === b.id ? "brown" : "outline"} size="sm" className="h-10 rounded-full" onClick={(e) => { e.stopPropagation(); setBranchId(b.id); }}>
-                      {branchId === b.id ? <><Check /> فرعك الحالي</> : "اختر هذا الفرع"}
+                  <div className="flex flex-nowrap items-stretch gap-1.5 pt-2 sm:gap-2">
+                    <Button asChild variant="cream" size="sm" className="h-10 min-w-0 flex-1 justify-center gap-1 px-1 sm:px-2"><a href={`tel:${b.phone.replace(/\s/g, "")}`}><Phone className="hidden sm:block" /> اتصال</a></Button>
+                    <Button asChild variant="whatsapp" size="sm" className="h-10 min-w-0 flex-1 justify-center gap-1 px-1 sm:px-2"><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle className="hidden sm:block" /> واتساب</a></Button>
+                    <Button asChild variant="gold" size="sm" className="h-10 min-w-0 flex-1 justify-center gap-1 px-1 sm:px-2"><a href={b.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation className="hidden sm:block" /> الاتجاهات</a></Button>
+                    <Button variant={branchId === b.id ? "brown" : "outline"} size="sm" className="h-10 min-w-0 flex-1 justify-center gap-1 rounded-full px-1 sm:px-2" onClick={(e) => { e.stopPropagation(); setBranchId(b.id); }}>
+                      {branchId === b.id ? <><Check className="hidden sm:block" /> فرعك الحالي</> : "اختر هذا الفرع"}
                     </Button>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <div className="overflow-hidden rounded-2xl border border-border shadow-card">
               <iframe title={`خريطة ${focus.name}`} className="h-80 w-full" loading="lazy"
                 src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${focus.lat},${focus.lng}`} />
