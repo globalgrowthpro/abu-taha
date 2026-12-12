@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Price, QtyStepper } from "@/components/site/Shared";
 import { applyCoupon, branches, DELIVERY_FEE, paymentLabels, statusLabels, type Order } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { img } from "@/lib/images";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -84,7 +85,7 @@ function CartPage() {
           <article aria-label="إيصال الطلب" className="overflow-hidden rounded-2xl border border-border border-t-4 border-t-gold bg-card shadow-card">
             <header className="flex flex-wrap items-center justify-between gap-4 bg-secondary/50 px-5 py-6 sm:px-8">
               <div>
-                <p className="text-2xl font-extrabold text-brown">أبو طه <span className="text-sm font-semibold text-muted-foreground">للحلويات</span></p>
+                <img src={img.logo} alt="أبو طه للحلويات" width={1920} height={640} className="h-12 w-36 object-contain sm:h-14 sm:w-42" />
                 <h2 className="mt-1 flex items-center gap-2 text-sm font-semibold text-muted-foreground"><ReceiptText className="h-4 w-4 text-gold" /> إيصال الطلب</h2>
               </div>
               <div className="text-end">
