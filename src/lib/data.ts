@@ -18,11 +18,13 @@ export type Product = {
   unit: string; price: number; image: string; gallery: string[];
   description: string; rating: number; reviews: number;
   tags: ("best" | "new" | "offer")[]; stock: number; minStock: number; sku: string;
-  sizes?: Size[]; weights?: string[]; addons?: Addon[]; visible?: boolean;
+  sizes?: Size[]; weights?: string[]; addons?: Addon[]; visible?: boolean; applicationVisible?: boolean;
 };
 
 // Older product records without a visibility setting stay visible.
 export const isProductVisible = (product: Pick<Product, "visible">): boolean => product.visible !== false;
+// Application visibility is independent of the website and defaults to on.
+export const isProductApplicationVisible = (product: Pick<Product, "applicationVisible">): boolean => product.applicationVisible !== false;
 
 const defaultAddons: Addon[] = [
   { id: "pistachio", name: "فستق حلبي إضافي", price: 60 },

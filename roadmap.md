@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Independent application visibility switch per product, saved for a future app connection
 - Product visibility on/off switches in admin, applied across customer product lists and detail views
 - Receipt-style order confirmation with purchased items, delivery details, payment method, and totals
 - Shorter gold title decorations on phones and tighter, more even home section spacing
