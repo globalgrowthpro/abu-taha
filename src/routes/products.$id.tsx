@@ -24,7 +24,14 @@ export const Route = createFileRoute("/products/$id")({
 
 function ProductPage() {
   const { id } = Route.useParams();
-  const { products, addToCart, favorites, toggleFavorite } = useStore();
+  const { visibleProducts } = useStore();
+  if (!visibleProducts.some((p) => p.id === id)) return <div className="container-site py-20 text-center"><h1 className="text-2xl font-bold">المنتج غير متوفر حالياً</h1><Link to="/products" search={{ q: undefined, cat: undefined }} className="mt-4 inline-block text-gold underline">العودة للمنتجات</Link></div>;
+  return <VisibleProductPage />;
+}
+
+function VisibleProductPage() {
+  const { id } = Route.useParams();
+  const { visibleProducts: products, addToCart, favorites, toggleFavorite } = useStore();
   const navigate = useNavigate();
   const p = products.find((x) => x.id === id)!;
   const [imgIdx, setImgIdx] = useState(0);

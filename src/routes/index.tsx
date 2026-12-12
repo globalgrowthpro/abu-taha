@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { products } = useStore();
+  const { visibleProducts: products } = useStore();
   const best = products.filter((p) => p.group === "eastern").slice(0, 4);
   return (
     <>

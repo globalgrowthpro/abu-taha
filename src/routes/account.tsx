@@ -94,7 +94,7 @@ function AuthForm() {
 }
 
 function Orders() {
-  const { orders, products, addToCart } = useStore();
+  const { orders, visibleProducts: products, addToCart } = useStore();
   const mine = orders.filter((o) => o.history[0]?.by === "العميل");
   const reorder = (id: string) => {
     const o = orders.find((x) => x.id === id)!;
@@ -161,7 +161,7 @@ function Addresses() {
 }
 
 function Favorites() {
-  const { favorites, products } = useStore();
+  const { favorites, visibleProducts: products } = useStore();
   const list = products.filter((p) => favorites.includes(p.id));
   return (
     <>

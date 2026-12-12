@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Customer product views use `visibleProducts` from the store; admin views keep `products`, so hidden items remain manageable without appearing in the storefront.
 - Shop data (products, branches, coupons, sample orders) lives in `src/lib/data.ts`; cart/favorites/orders/admin edits persist in browser storage via `src/lib/store.tsx` — single place to swap for a real backend later.
 - `/admin/*` renders without the shop header/footer (switch in `__root.tsx`); admin menu visibility is driven by the role list in `src/routes/admin.tsx`.

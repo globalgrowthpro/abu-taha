@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Product visibility on/off switches in admin, applied across customer product lists and detail views
 - Receipt-style order confirmation with purchased items, delivery details, payment method, and totals
 - Shorter gold title decorations on phones and tighter, more even home section spacing
 - Store: home, products with filters, product details, 4-step cart and checkout, order tracking, branches, offers, contact, about, favorites, my orders with reorder

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/favorites")({
 });
 
 function Fav() {
-  const { favorites, products } = useStore();
+  const { favorites, visibleProducts: products } = useStore();
   const list = products.filter((p) => favorites.includes(p.id));
   return (
     <div className="container-site py-10">

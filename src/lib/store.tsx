@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type Context, type ReactNode } from "react";
-import { products as seedProducts, seedOrders, type Order, type OrderStatus, type Product } from "./data";
+import { isProductVisible, products as seedProducts, seedOrders, type Order, type OrderStatus, type Product } from "./data";
 
 export type CartItem = { key: string; productId: string; name: string; image: string; variant: string; unitPrice: number; qty: number };
 export type Customer = { name: string; phone: string; email: string };
@@ -9,6 +9,7 @@ export type AuditEntry = { at: string; by: string; action: string };
 type State = { cart: CartItem[]; favorites: string[]; orders: Order[]; products: Product[]; audit: AuditEntry[]; branchId: string; user: Customer | null; addresses: Address[] };
 
 type Ctx = State & {
+  visibleProducts: Product[];
   addToCart: (item: Omit<CartItem, "key"> & { key?: string }) => void;
   setQty: (key: string, qty: number) => void;
   removeFromCart: (key: string) => void;
@@ -49,6 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const ctx: Ctx = {
     ...state,
+    visibleProducts: state.products.filter(isProductVisible),
     cartCount: state.cart.reduce((a, c) => a + c.qty, 0),
     addToCart: (item) => setState((s) => {
       const key = item.key ?? `${item.productId}|${item.variant}`;

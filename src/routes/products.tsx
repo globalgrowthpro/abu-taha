@@ -32,7 +32,7 @@ const MAX = 1000;
 function ProductsPage() {
   const { q, cat } = Route.useSearch();
   const navigate = useNavigate({ from: "/products" });
-  const { products } = useStore();
+  const { visibleProducts: products } = useStore();
   const [price, setPrice] = useState<[number, number]>([0, MAX]);
   const [tags, setTags] = useState<string[]>([]);
   const [sizes, setSizes] = useState<string[]>([]);
