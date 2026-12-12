@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type Context, type ReactNode } from "react";
-import { isProductVisible, products as seedProducts, seedOrders, type Order, type OrderStatus, type Product } from "./data";
+import { isProductVisible, seedOrders, type Branch, type Coupon, type Order, type OrderStatus, type Product } from "./data";
+import { useCloudShop } from "./cloud-shop";
+import type { ShopCustomer } from "./shop-records";
 
 export type CartItem = { key: string; productId: string; name: string; image: string; variant: string; unitPrice: number; qty: number };
 export type Customer = { name: string; phone: string; email: string };
@@ -9,6 +11,10 @@ export type AuditEntry = { at: string; by: string; action: string };
 type State = { cart: CartItem[]; favorites: string[]; orders: Order[]; products: Product[]; audit: AuditEntry[]; branchId: string; user: Customer | null; addresses: Address[] };
 
 type Ctx = State & {
+  cloud: ReturnType<typeof useCloudShop>;
+  branches: Branch[];
+  coupons: Coupon[];
+  customers: ShopCustomer[];
   visibleProducts: Product[];
   addToCart: (item: Omit<CartItem, "key"> & { key?: string }) => void;
   setQty: (key: string, qty: number) => void;
@@ -17,8 +23,8 @@ type Ctx = State & {
   toggleFavorite: (id: string) => void;
   placeOrder: (o: Omit<Order, "id" | "createdAt" | "history" | "status">) => Order;
   setOrderStatus: (id: string, s: OrderStatus) => void;
-  updateProduct: (id: string, patch: Partial<Product>) => void;
-  addProduct: (p: Product) => void;
+  updateProduct: (id: string, patch: Partial<Product>) => Promise<void>;
+  addProduct: (p: Product) => Promise<void>;
   setBranchId: (id: string) => void;
   login: (u: Customer) => void;
   logout: () => void;
@@ -35,12 +41,13 @@ const StoreCtx = (g.__abutahaStoreCtx ??= createContext<Ctx | null>(null));
 const KEY = "abutaha-store-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<State>({ cart: [], favorites: [], orders: seedOrders, products: seedProducts, audit: [], branchId: "tahrir", user: null, addresses: [] });
+  const cloud = useCloudShop();
+  const [state, setState] = useState<State>({ cart: [], favorites: [], orders: seedOrders, products: [], audit: [], branchId: "tahrir", user: null, addresses: [] });
   const loaded = useRef(false);
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setState((s) => ({ ...s, ...JSON.parse(raw) }));
+      if (raw) { const { products: _products, ...saved } = JSON.parse(raw); setState((s) => ({ ...s, ...saved, products: [] })); }
     } catch { /* ignore */ }
     loaded.current = true;
   }, []);
@@ -50,7 +57,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const ctx: Ctx = {
     ...state,
-    visibleProducts: state.products.filter(isProductVisible),
+    cloud,
+    products: (cloud.records?.products.filter((r) => !r.archived) ?? []) as Product[],
+    branches: (cloud.records?.branches.filter((r) => !r.archived) ?? []) as Branch[],
+    coupons: (cloud.records?.coupons.filter((r) => !r.archived) ?? []) as Coupon[],
+    customers: (cloud.records?.customers.filter((r) => !r.archived) ?? []) as ShopCustomer[],
+    orders: cloud.isAdmin ? (cloud.records?.orders.filter((r) => !r.archived) ?? []) as Order[] : state.orders,
+    audit: cloud.isAdmin ? cloud.audit.map((a) => ({ at: a.created_at, by: "مدير النظام", action: `${a.action} — ${a.entity} #${a.record_id}` })) : state.audit,
+    visibleProducts: ((cloud.records?.products.filter((r) => !r.archived) ?? []) as Product[]).filter(isProductVisible),
     cartCount: state.cart.reduce((a, c) => a + c.qty, 0),
     addToCart: (item) => setState((s) => {
       const key = item.key ?? `${item.productId}|${item.variant}`;
@@ -69,13 +83,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setState((s) => ({ ...s, orders: [order, ...s.orders], cart: [] }));
       return order;
     },
-    setOrderStatus: (id, status) => setState((s) => ({
-      ...s,
-      orders: s.orders.map((o) => (o.id === id ? { ...o, status, history: [...o.history, { status, at: new Date().toISOString(), by: "مدير النظام" }] } : o)),
-      audit: log(s, `تغيير حالة الطلب #${id}`),
-    })),
-    updateProduct: (id, patch) => setState((s) => ({ ...s, products: s.products.map((p) => (p.id === id ? { ...p, ...patch } : p)), audit: log(s, `تعديل المنتج ${id}`) })),
-    addProduct: (p) => setState((s) => ({ ...s, products: [...s.products, p], audit: log(s, `إضافة المنتج ${p.name}`) })),
+    setOrderStatus: (id, status) => {
+      const order = cloud.records?.orders.find((o) => "id" in o && o.id === id) as Order | undefined;
+      if (order) void cloud.saveRecord({ kind: "orders", record: { ...order, status, history: [...order.history, { status, at: new Date().toISOString(), by: "مدير النظام" }] } }).catch(() => {});
+    },
+    updateProduct: async (id, patch) => {
+      const product = cloud.records?.products.find((p) => "id" in p && p.id === id) as Product | undefined;
+      if (!product) throw new Error("المنتج غير موجود");
+      await cloud.saveRecord({ kind: "products", record: { ...product, ...patch } });
+    },
+    addProduct: async (p) => { await cloud.saveRecord({ kind: "products", record: p, create: true }); },
     setBranchId: (branchId) => setState((s) => ({ ...s, branchId })),
     login: (user) => setState((s) => ({ ...s, user })),
     logout: () => setState((s) => ({ ...s, user: null })),

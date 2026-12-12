@@ -1,6 +1,11 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { BarChart3, Bell, Boxes, Gift, Home, LogOut, MapPin, Menu, Package, Search, Settings, ShoppingCart, Users } from "lucide-react";
 import { createContext, useContext, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
+import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import { img } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/lib/store";
@@ -36,6 +41,16 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminLayout() {
+  const { cloud } = useStore();
+  if (!cloud.ready) return <div className="p-8 text-center" role="status">جارٍ التحقق من الحساب...</div>;
+  if (!cloud.user) return <div className="mx-auto my-12 max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-card"><img src={img.logo} alt="أبو طه" className="mx-auto h-16" /><h1 className="my-4 text-2xl font-bold">تسجيل دخول الإدارة</h1><p className="mb-6 text-sm text-muted-foreground">سجّل الدخول بحساب مدير معتمد لإدارة بيانات المتجر المشتركة.</p><Button variant="outline" className="h-11 w-full" onClick={async () => { const result = await lovable.auth.signInWithOAuth("lovable", { redirect_uri: window.location.origin }); if (result.error) toast.error("تعذر تسجيل الدخول. حاول مجدداً."); }}><LovableMark /> المتابعة باستخدام Lovable</Button></div>;
+  if (cloud.error) return <div className="p-8 text-center" role="alert"><p>تعذر تحميل بيانات المتجر.</p><Button variant="outline" onClick={() => void cloud.retry()}>إعادة المحاولة</Button></div>;
+  if (!cloud.isAdmin) return <div className="mx-auto my-12 max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-card"><h1 className="text-xl font-bold">الحساب بانتظار صلاحية الإدارة</h1><p className="my-4 text-sm text-muted-foreground">سجّلت الدخول بنجاح. يجب تعيين حسابك كمدير قبل عرض البيانات الخاصة أو تعديلها.</p><p className="mb-4 break-words" dir="ltr">{cloud.user.email}</p><Button variant="outline" onClick={() => void cloud.retry()}>تحديث الصلاحيات</Button><Button variant="ghost" onClick={() => void supabase.auth.signOut()}>تسجيل الخروج</Button></div>;
+  if (cloud.loading) return <div className="p-8 text-center" role="status">جارٍ تحميل بيانات المتجر...</div>;
+  return <AdminDashboard />;
+}
+
+function AdminDashboard() {
   const path = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
   const [role, setRole] = useState<Role>("gm");
   const [open, setOpen] = useState(false);

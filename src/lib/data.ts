@@ -47,7 +47,7 @@ export const products: Product[] = [
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 
-export type Branch = { id: string; city: "cairo" | "giza"; name: string; address: string; hours: string; phone: string; image: string; lat: number; lng: number };
+export type Branch = { id: string; city: "cairo" | "giza"; name: string; address: string; hours: string; phone: string; image: string; lat: number; lng: number; mapUrl?: string };
 export const branches: Branch[] = [
   { id: "tahrir", city: "cairo", name: "فرع ميدان التحرير", address: "ميدان التحرير - القاهرة", hours: "يومياً من 8:00 ص إلى 12:00 ص", phone: "0100 741 9344", image: img.store1, lat: 30.0444, lng: 31.2357 },
   { id: "nasr", city: "cairo", name: "فرع مدينة نصر", address: "شارع عباس العقاد - مدينة نصر - القاهرة", hours: "يومياً من 8:00 ص إلى 12:00 ص", phone: "0102 345 6789", image: img.store2, lat: 30.0566, lng: 31.3417 },
@@ -67,8 +67,8 @@ export const coupons: Coupon[] = [
 
 export const DELIVERY_FEE = 50;
 
-export function applyCoupon(code: string, subtotal: number): { ok: true; discount: number; coupon: Coupon } | { ok: false; error: string } {
-  const c = coupons.find((x) => x.code === code.trim().toUpperCase());
+export function applyCoupon(code: string, subtotal: number, availableCoupons: Coupon[] = coupons): { ok: true; discount: number; coupon: Coupon } | { ok: false; error: string } {
+  const c = availableCoupons.find((x) => x.code === code.trim().toUpperCase());
   if (!c) return { ok: false, error: "كود الخصم غير صحيح" };
   if (new Date(c.expires + "T23:59:59") < new Date()) return { ok: false, error: "انتهت صلاحية هذا الكود" };
   if (subtotal < c.minOrder) return { ok: false, error: `الحد الأدنى للطلب ${c.minOrder} ج.م` };
