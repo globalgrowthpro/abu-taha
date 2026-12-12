@@ -22,6 +22,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBranchesRouteImport } from './routes/admin.branches'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminHeroRouteImport } from './routes/admin.hero'
 import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
 import { Route as AdminOffersRouteImport } from './routes/admin.offers'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
@@ -97,6 +98,11 @@ const AdminCustomersRoute = AdminCustomersRouteImport.update({
   path: '/customers',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminHeroRoute = AdminHeroRouteImport.update({
+  id: '/hero',
+  path: '/hero',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminInventoryRoute = AdminInventoryRouteImport.update({
   id: '/inventory',
   path: '/inventory',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRouteWithChildren
   '/admin/branches': typeof AdminBranchesRoute
   '/admin/customers': typeof AdminCustomersRoute
+  '/admin/hero': typeof AdminHeroRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/offers': typeof AdminOffersRoute
   '/admin/orders': typeof AdminOrdersRouteWithChildren
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRouteWithChildren
   '/admin/branches': typeof AdminBranchesRoute
   '/admin/customers': typeof AdminCustomersRoute
+  '/admin/hero': typeof AdminHeroRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/offers': typeof AdminOffersRoute
   '/admin/orders': typeof AdminOrdersRouteWithChildren
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRouteWithChildren
   '/admin/branches': typeof AdminBranchesRoute
   '/admin/customers': typeof AdminCustomersRoute
+  '/admin/hero': typeof AdminHeroRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/offers': typeof AdminOffersRoute
   '/admin/orders': typeof AdminOrdersRouteWithChildren
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/admin/branches'
     | '/admin/customers'
+    | '/admin/hero'
     | '/admin/inventory'
     | '/admin/offers'
     | '/admin/orders'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/admin/branches'
     | '/admin/customers'
+    | '/admin/hero'
     | '/admin/inventory'
     | '/admin/offers'
     | '/admin/orders'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/admin/branches'
     | '/admin/customers'
+    | '/admin/hero'
     | '/admin/inventory'
     | '/admin/offers'
     | '/admin/orders'
@@ -396,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCustomersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/hero': {
+      id: '/admin/hero'
+      path: '/hero'
+      fullPath: '/admin/hero'
+      preLoaderRoute: typeof AdminHeroRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/inventory': {
       id: '/admin/inventory'
       path: '/inventory'
@@ -477,6 +496,7 @@ const AdminOrdersRouteWithChildren = AdminOrdersRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminBranchesRoute: typeof AdminBranchesRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminHeroRoute: typeof AdminHeroRoute
   AdminInventoryRoute: typeof AdminInventoryRoute
   AdminOffersRoute: typeof AdminOffersRoute
   AdminOrdersRoute: typeof AdminOrdersRouteWithChildren
@@ -489,6 +509,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBranchesRoute: AdminBranchesRoute,
   AdminCustomersRoute: AdminCustomersRoute,
+  AdminHeroRoute: AdminHeroRoute,
   AdminInventoryRoute: AdminInventoryRoute,
   AdminOffersRoute: AdminOffersRoute,
   AdminOrdersRoute: AdminOrdersRouteWithChildren,

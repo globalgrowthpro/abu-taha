@@ -15,7 +15,7 @@ Modern Arabic (RTL) e-commerce storefront and admin dashboard for **Abu-Taha Swe
 ## Development
 
 ```sh
-git clone https://github.com/globalgrowthpro/abu-taha.git
+git clone 
 cd abu-taha
 npm install --legacy-peer-deps
 npm run dev
@@ -35,7 +35,7 @@ npm test
 
 ## Developer
 
-- **Developer:** Mr. Hafez Raheem
+- **Developer:** Mr. Hafez Rahim
 - **Phone:** +20 100 741 9344
 
 Build for production:

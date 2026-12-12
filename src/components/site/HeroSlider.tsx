@@ -2,62 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { img } from "@/lib/images";
-
-type Cta =
-  | { kind: "products" }
-  | { kind: "offers" }
-  | { kind: "branches" }
-  | { kind: "product"; id: string };
-
-type Slide = {
-  image: string;
-  alt: string;
-  title: [string, string];
-  sub: [string, string];
-  label: string;
-  cta: string;
-  link: Cta;
-};
-
-const slides: Slide[] = [
-  {
-    image: img.hero,
-    alt: "تشكيلة حلويات أبو طه",
-    title: ["طعم أصيل", "وجودة فاخرة"],
-    sub: ["أشهى الحلويات الشرقية والغربية", "بأجود المكونات وبكل حب"],
-    label: "الحلويات الشرقية والغربية",
-    cta: "تسوق الآن",
-    link: { kind: "products" },
-  },
-  {
-    image: img.kunafaLarge,
-    alt: "كنافة نابلسية بالجبنة والفستق",
-    title: ["كنافة نابلسية", "بالجبنة والفستق"],
-    sub: ["تُحضَّر طازجة يومياً", "وتُقدَّم ساخنة على مائدتك"],
-    label: "كنافة نابلسية",
-    cta: "اطلب الكنافة",
-    link: { kind: "product", id: "kunafa-nabulsi" },
-  },
-  {
-    image: img.giftBox,
-    alt: "علبة هدايا حلويات أبو طه",
-    title: ["عروض الموسم", "خصم 100 ج.م"],
-    sub: ["استخدم الكود TAHA100", "للطلبات فوق 1000 ج.م"],
-    label: "عروض الموسم",
-    cta: "شاهد العروض",
-    link: { kind: "offers" },
-  },
-  {
-    image: img.store1,
-    alt: "أحد فروع أبو طه للحلويات",
-    title: ["فروع في القاهرة", "والجيزة"],
-    sub: ["3 فروع في القاهرة وفرعان في الجيزة", "ونوصّلك لأقرب فرع"],
-    label: "فروع أبو طه",
-    cta: "شاهد الفروع",
-    link: { kind: "branches" },
-  },
-];
+import { defaultHeroSlides, useHeroSlides, type HeroSlide as Slide } from "@/lib/hero-slides";
 
 function SlideCta({ slide }: { slide: Slide }) {
   const cls = "mt-6 h-12 px-12 text-lg";
@@ -90,10 +35,14 @@ function SlideCta({ slide }: { slide: Slide }) {
 }
 
 export function HeroSlider() {
+  const { slides: allSlides } = useHeroSlides();
+  const activeSlides = allSlides.filter((s) => s.active);
+  const slides = activeSlides.length > 0 ? activeSlides : defaultHeroSlides;
   const n = slides.length;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
+  const currentIdx = i % n;
 
   const go = useCallback((d: number) => setI((p) => (p + d + n) % n), [n]);
 
@@ -124,10 +73,10 @@ export function HeroSlider() {
       }}
     >
       {slides.map((s, idx) => {
-        const on = idx === i;
+        const on = idx === currentIdx;
         return (
           <div
-            key={s.label}
+            key={s.id}
             role="group"
             aria-roledescription="slide"
             aria-label={`${idx + 1} من ${n}: ${s.label}`}
@@ -178,14 +127,14 @@ export function HeroSlider() {
       <div className="container-site absolute inset-x-0 bottom-7 z-10 flex justify-center gap-1 md:justify-end">
         {slides.map((s, idx) => (
           <button
-            key={s.label}
+            key={s.id}
             type="button"
             aria-label={`الانتقال إلى ${s.label}`}
-            aria-current={idx === i}
+            aria-current={idx === currentIdx}
             onClick={() => setI(idx)}
             className="flex h-11 w-6 items-center justify-center"
           >
-            <span className={`h-2.5 rounded-full transition-all duration-300 ${idx === i ? "w-6 bg-gold" : "w-2.5 bg-brown-foreground/40 hover:bg-brown-foreground/70"}`} />
+            <span className={`h-2.5 rounded-full transition-all duration-300 ${idx === currentIdx ? "w-6 bg-gold" : "w-2.5 bg-brown-foreground/40 hover:bg-brown-foreground/70"}`} />
           </button>
         ))}
       </div>
