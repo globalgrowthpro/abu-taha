@@ -54,17 +54,17 @@ function BranchesPage() {
                   <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-gold" />{b.hours}</p>
                   <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-gold" /><span dir="ltr">{b.phone}</span></p>
                   <div className="flex flex-nowrap items-center gap-2 pt-2">
-                    <Button asChild variant="cream" size="icon" className="h-11 w-11 rounded-full" aria-label={`اتصال ب${b.name}`} title="اتصال">
+                    <Button asChild variant="cream" size="icon" className="h-11 w-11 shrink-0 rounded-full" aria-label={`اتصال ب${b.name}`} title="اتصال">
                       <a href={`tel:${b.phone.replace(/\s/g, "")}`}><Phone className="h-5 w-5" /></a>
                     </Button>
-                    <Button asChild variant="whatsapp" size="icon" className="h-11 w-11 rounded-full" aria-label={`واتساب ${b.name}`} title="واتساب">
+                    <Button asChild variant="whatsapp" size="icon" className="h-11 w-11 shrink-0 rounded-full" aria-label={`واتساب ${b.name}`} title="واتساب">
                       <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle className="h-5 w-5" /></a>
                     </Button>
-                    <Button asChild variant="gold" size="icon" className="h-11 w-11 rounded-full" aria-label={`اتجاهات ${b.name}`} title="الاتجاهات">
-                      <a href={b.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation className="h-5 w-5" /></a>
+                    <Button asChild variant="gold" size="sm" className="h-11 min-w-0 flex-1 justify-center gap-1 rounded-full px-2 sm:px-3" title="الاتجاهات">
+                      <a href={b.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation className="hidden sm:block" /> الاتجاهات</a>
                     </Button>
-                    <Button variant={branchId === b.id ? "brown" : "outline"} size="icon" className="h-11 w-11 rounded-full" aria-label={branchId === b.id ? `فرعك الحالي: ${b.name}` : `اختر ${b.name}`} title={branchId === b.id ? "فرعك الحالي" : "اختر هذا الفرع"} onClick={(e) => { e.stopPropagation(); setBranchId(b.id); }}>
-                      {branchId === b.id ? <Check className="h-5 w-5" /> : <MapPinCheck className="h-5 w-5" />}
+                    <Button variant={branchId === b.id ? "brown" : "outline"} size="sm" className="h-11 min-w-0 flex-1 justify-center gap-1 rounded-full px-2 sm:px-3" aria-label={branchId === b.id ? `فرعك الحالي: ${b.name}` : `اختر ${b.name}`} title={branchId === b.id ? "فرعك الحالي" : "اختر هذا الفرع"} onClick={(e) => { e.stopPropagation(); setBranchId(b.id); }}>
+                      {branchId === b.id ? <><Check className="hidden sm:block" /> فرعك الحالي</> : <><MapPinCheck className="hidden sm:block" /> اختر هذا الفرع</>}
                     </Button>
                   </div>
                 </div>
