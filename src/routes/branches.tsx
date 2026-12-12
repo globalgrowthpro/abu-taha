@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { branchFeatures, FeaturesStrip, PageBanner } from "@/components/site/Shared";
 import { ContactCard } from "@/components/site/ContactCard";
-import { branches, contact } from "@/lib/data";
+import { contact } from "@/lib/data";
 import { img } from "@/lib/images";
 import { useStore } from "@/lib/store";
 
@@ -22,10 +22,11 @@ export const Route = createFileRoute("/branches")({
 
 function BranchesPage() {
   const [city, setCity] = useState<"cairo" | "giza">("cairo");
-  const { branchId, setBranchId } = useStore();
+  const { branchId, setBranchId, branches } = useStore();
   const list = branches.filter((b) => b.city === city);
-  const [sel, setSel] = useState(list[0]!.id);
-  const focus = branches.find((b) => b.id === sel) ?? branches[0]!;
+  const [sel, setSel] = useState(list[0]?.id ?? "");
+  const focus = branches.find((b) => b.id === sel) ?? list[0] ?? branches[0];
+  if (!focus) return <p className="container-site py-20 text-center">لا توجد فروع حالياً</p>;
   const d = 0.06;
   const bbox = `${focus.lng - d},${focus.lat - d},${focus.lng + d},${focus.lat + d}`;
   return (
@@ -35,7 +36,7 @@ function BranchesPage() {
         <div className="mb-6 flex justify-center">
           <div className="inline-flex rounded-full border border-border bg-card p-1 shadow-card" role="tablist">
             {(["cairo", "giza"] as const).map((c) => (
-              <button key={c} role="tab" aria-selected={city === c} onClick={() => { setCity(c); setSel(branches.find((b) => b.city === c)!.id); }}
+              <button key={c} role="tab" aria-selected={city === c} onClick={() => { setCity(c); setSel(branches.find((b) => b.city === c)?.id ?? ""); }}
                 className={`flex items-center gap-2 rounded-full px-6 py-2.5 font-bold ${city === c ? "bg-brown-grad text-brown-foreground" : "text-foreground"}`}>
                 <Building2 className="h-4 w-4" /> {c === "cairo" ? "القاهرة" : "الجيزة"} <span className="text-xs opacity-80">({branches.filter((b) => b.city === c).length} {c === "cairo" ? "فروع" : "فرع"})</span>
               </button>
@@ -55,7 +56,7 @@ function BranchesPage() {
                   <div className="flex flex-wrap gap-2 pt-2">
                     <Button asChild variant="cream" size="sm" className="h-10"><a href={`tel:${b.phone.replace(/\s/g, "")}`}><Phone /> اتصال</a></Button>
                     <Button asChild variant="whatsapp" size="sm" className="h-10"><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle /> واتساب</a></Button>
-                    <Button asChild variant="gold" size="sm" className="h-10"><a href={`https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation /> الاتجاهات</a></Button>
+                    <Button asChild variant="gold" size="sm" className="h-10"><a href={b.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`} target="_blank" rel="noreferrer"><Navigation /> الاتجاهات</a></Button>
                     <Button variant={branchId === b.id ? "brown" : "outline"} size="sm" className="h-10 rounded-full" onClick={(e) => { e.stopPropagation(); setBranchId(b.id); }}>
                       {branchId === b.id ? <><Check /> فرعك الحالي</> : "اختر هذا الفرع"}
                     </Button>

@@ -62,7 +62,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     branches: (cloud.records?.branches.filter((r) => !r.archived) ?? []) as Branch[],
     coupons: (cloud.records?.coupons.filter((r) => !r.archived) ?? []) as Coupon[],
     customers: (cloud.records?.customers.filter((r) => !r.archived) ?? []) as ShopCustomer[],
-    orders: cloud.isAdmin ? (cloud.records?.orders.filter((r) => !r.archived) ?? []) as Order[] : state.orders,
+    orders: (cloud.records.orders.filter((r) => !r.archived)) as Order[],
     audit: cloud.isAdmin ? cloud.audit.map((a) => ({ at: a.created_at, by: "مدير النظام", action: `${a.action} — ${a.entity} #${a.record_id}` })) : state.audit,
     visibleProducts: ((cloud.records?.products.filter((r) => !r.archived) ?? []) as Product[]).filter(isProductVisible),
     cartCount: state.cart.reduce((a, c) => a + c.qty, 0),
@@ -77,10 +77,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     clearCart: () => setState((s) => ({ ...s, cart: [] })),
     toggleFavorite: (id) => setState((s) => ({ ...s, favorites: s.favorites.includes(id) ? s.favorites.filter((f) => f !== id) : [...s.favorites, id] })),
     placeOrder: (o) => {
-      const maxId = Math.max(...state.orders.map((x) => Number(x.id)));
+      const maxId = Math.max(12584, ...cloud.records.orders.map((x) => Number((x as Order).id)).filter(Number.isFinite));
       const now = new Date().toISOString();
       const order: Order = { ...o, id: String(maxId + 1), createdAt: now, status: "new", history: [{ status: "new", at: now, by: "العميل" }] };
-      setState((s) => ({ ...s, orders: [order, ...s.orders], cart: [] }));
+      void cloud.saveRecord({ kind: "orders", record: order, create: true }).catch(() => {});
+      setState((s) => ({ ...s, cart: [] }));
       return order;
     },
     setOrderStatus: (id, status) => {

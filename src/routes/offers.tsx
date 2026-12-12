@@ -3,7 +3,7 @@ import { CalendarDays, Copy, TicketPercent } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FeaturesStrip, PageBanner } from "@/components/site/Shared";
-import { coupons } from "@/lib/data";
+import { useStore } from "@/lib/store";
 import { img } from "@/lib/images";
 
 export const Route = createFileRoute("/offers")({
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/offers")({
 });
 
 function Offers() {
+  const { coupons } = useStore();
   const now = new Date();
   return (
     <>

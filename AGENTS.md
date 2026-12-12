@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Dashboard tables use `RecordControls` + `useCloudShop`; records live in `shop_*` tables (jsonb payload) and only `has_role(gm)` can write. Delete means `archived=true` so order history stays intact.
+- Dashboard tables use `RecordControls` + `useCloudShop`, which is frontend-only (browser storage, key `abutaha-records-v1`) by the user's choice; delete sets `archived=true` and can be restored.
 - Keep `applicationVisible` separate from website `visible`; use `isProductApplicationVisible` for future app consumers so application settings never filter website products.
 - Customer product views use `visibleProducts` from the store; admin views keep `products`, so hidden items remain manageable without appearing in the storefront.
 - Shop data (products, branches, coupons, sample orders) lives in `src/lib/data.ts`; cart/favorites/orders/admin edits persist in browser storage via `src/lib/store.tsx` — single place to swap for a real backend later.

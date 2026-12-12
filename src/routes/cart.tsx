@@ -3,7 +3,7 @@ import { Banknote, Check, CheckCircle2, CreditCard, Lock, MapPin, ReceiptText, S
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Price, QtyStepper } from "@/components/site/Shared";
-import { applyCoupon, branches, DELIVERY_FEE, paymentLabels, statusLabels, type Order } from "@/lib/data";
+import { applyCoupon, DELIVERY_FEE, paymentLabels, statusLabels, type Order } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { img } from "@/lib/images";
 
@@ -25,7 +25,7 @@ const steps = ["السلة", "بيانات الطلب", "الدفع", "تأكي�
 const field = "h-11 w-full rounded-xl border border-border bg-card px-4 text-sm outline-none focus:ring-2 focus:ring-ring aria-[invalid=true]:border-destructive";
 
 function CartPage() {
-  const { cart, setQty, removeFromCart, placeOrder } = useStore();
+  const { cart, setQty, removeFromCart, placeOrder, branches, coupons } = useStore();
   const [step, setStep] = useState(0);
   const [code, setCode] = useState("");
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
@@ -36,13 +36,13 @@ function CartPage() {
   const [order, setOrder] = useState<Order | null>(null);
 
   const subtotal = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
-  const discount = coupon ? applyCoupon(coupon.code, subtotal) : null;
+  const discount = coupon ? applyCoupon(coupon.code, subtotal, coupons) : null;
   const disc = discount && discount.ok ? discount.discount : 0;
   const delivery = cart.length ? DELIVERY_FEE : 0;
   const total = subtotal + delivery - disc;
 
   const tryCoupon = () => {
-    const r = applyCoupon(code, subtotal);
+    const r = applyCoupon(code, subtotal, coupons);
     if (r.ok) { setCoupon({ code: r.coupon.code, discount: r.discount }); setCouponErr(""); } else { setCoupon(null); setCouponErr(r.error); }
   };
 
