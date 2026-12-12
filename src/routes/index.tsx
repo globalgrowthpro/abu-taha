@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "اطلب أشهى البقلاوة والكنافة والبسبوسة والجاتوه من أبو طه، مع توصيل سريع في القاهرة والجيزة." },
       { property: "og:title", content: "أبو طه للحلويات | طعم أصيل وجودة فاخرة" },
       { property: "og:description", content: "حلويات شرقية وغربية بأجود المكونات وتوصيل سريع." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -24,14 +26,14 @@ function Index() {
   return (
     <>
       <HeroSlider />
-      <CategoryStrip />
+      <CategoryStrip className="py-4 md:py-5" />
       <section className="container-site">
-        <SectionTitle>الأكثر طلباً</SectionTitle>
+        <SectionTitle className="mt-2 mb-4 md:mb-5">الأكثر طلباً</SectionTitle>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {best.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
       </section>
-      <section className="container-site mt-10">
+      <section className="container-site mt-6">
         <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-brown-deep">
           <img src={img.giftBox} alt="" className="absolute inset-y-0 left-0 h-full w-1/2 object-cover opacity-90" />
           <div className="absolute inset-0 bg-hero-fade" />
@@ -43,7 +45,7 @@ function Index() {
           </div>
         </div>
       </section>
-      <FeaturesStrip />
+      <FeaturesStrip className="py-6" />
     </>
   );
 }

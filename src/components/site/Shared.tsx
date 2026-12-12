@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Gift, Headphones, MapPin, ShieldCheck, Truck, Minus, Plus, type LucideIcon } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { categories } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
-export function SectionTitle({ children }: { children: ReactNode }) {
+export function SectionTitle({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="my-8 flex items-center justify-center gap-4">
-      <span className="h-px min-w-0 max-w-24 flex-1 bg-gradient-to-l from-gold to-transparent md:max-w-40" /><span className="shrink-0 text-gold">◈</span>
+    <div className={cn("my-8 flex items-center justify-center gap-2 md:gap-4", className)}>
+      <span className="h-px min-w-0 max-w-10 flex-1 bg-gradient-to-l from-gold to-transparent md:max-w-40" /><span className="shrink-0 text-gold">◈</span>
       <h2 className="shrink-0 whitespace-nowrap text-2xl font-extrabold text-foreground md:text-3xl">{children}</h2>
-      <span className="shrink-0 text-gold">◈</span><span className="h-px min-w-0 max-w-24 flex-1 bg-gradient-to-r from-gold to-transparent md:max-w-40" />
+      <span className="shrink-0 text-gold">◈</span><span className="h-px min-w-0 max-w-10 flex-1 bg-gradient-to-r from-gold to-transparent md:max-w-40" />
     </div>
   );
 }
@@ -32,11 +33,11 @@ export function PageBanner({ image, title, subtitle, icon }: { image: string; ti
   );
 }
 
-export function CategoryStrip({ active, onSelect }: { active?: string | undefined; onSelect?: (id: string) => void }) {
+export function CategoryStrip({ active, onSelect, className }: { active?: string | undefined; onSelect?: (id: string) => void; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (d: number) => ref.current?.scrollBy({ left: d * 200, behavior: "smooth" });
   return (
-    <div className="container-site relative flex items-center gap-2 py-6">
+    <div className={cn("container-site relative flex items-center gap-2 py-6", className)}>
       <button onClick={() => scroll(1)} aria-label="السابق" className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card shadow-card md:flex"><ChevronRight /></button>
       <div ref={ref} className="flex flex-1 gap-3 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none]">
         {categories.map((c) => {
@@ -72,9 +73,9 @@ export const branchFeatures: Feature[] = [
   { icon: MapPin, title: "فروع متعددة", sub: "في القاهرة والجيزة" },
   { icon: Gift, title: "عروض خاصة", sub: "للفروع" },
 ];
-export function FeaturesStrip({ items = homeFeatures }: { items?: Feature[] }) {
+export function FeaturesStrip({ items = homeFeatures, className }: { items?: Feature[]; className?: string }) {
   return (
-    <div className="container-site grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
+    <div className={cn("container-site grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4", className)}>
       {items.map((f, i) => (
         <div key={f.title} className={`flex flex-col items-center text-center ${i > 0 ? "md:border-r md:border-border" : ""}`}>
           <f.icon className="h-10 w-10 text-gold" strokeWidth={1.5} />

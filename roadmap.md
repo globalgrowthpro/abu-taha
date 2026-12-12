@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Shorter gold title decorations on phones and tighter, more even home section spacing
 - Store: home, products with filters, product details, 4-step cart and checkout, order tracking, branches, offers, contact, about, favorites, my orders with reorder
 - Dashboard: home, orders, products, stock, branches, customers, offers, reports, settings, 4 roles
 - Gold calligraphy logo in header, footer, dashboard sidebar, and browser tab icon
