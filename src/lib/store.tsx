@@ -47,7 +47,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) { const { products: _products, ...saved } = JSON.parse(raw); setState((s) => ({ ...s, ...saved, products: [] })); }
+      if (raw) { const { products: _products, ...saved } = JSON.parse(raw.replace(/\/__l5e\/assets-v1\/[^/"']+\/([^/"']+)/g, "/images/$1")); setState((s) => ({ ...s, ...saved, products: [] })); }
     } catch { /* ignore */ }
     loaded.current = true;
   }, []);

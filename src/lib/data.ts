@@ -13,12 +13,23 @@ export const categories: { id: CategoryId; name: string; image: string }[] = [
 
 export type Size = { id: string; name: string; note: string; price: number };
 export type Addon = { id: string; name: string; price: number };
+export type ProductSeo = {
+  metaTitle?: string;
+  metaDescription?: string;
+  keywords?: string;
+  slug?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  aiSummary?: string;
+  faqQuestion?: string;
+  faqAnswer?: string;
+};
 export type Product = {
   id: string; name: string; category: CategoryId; group: "eastern" | "western";
   unit: string; price: number; image: string; gallery: string[];
   description: string; rating: number; reviews: number;
-  tags: ("best" | "new" | "offer")[]; stock: number; minStock: number; sku: string;
-  sizes?: Size[]; weights?: string[]; addons?: Addon[]; visible?: boolean; applicationVisible?: boolean;
+  tags: string[]; stock: number; minStock: number; sku: string;
+  sizes?: Size[]; weights?: string[]; addons?: Addon[]; seo?: ProductSeo; visible?: boolean; applicationVisible?: boolean;
 };
 
 // Older product records without a visibility setting stay visible.

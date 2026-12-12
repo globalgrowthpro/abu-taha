@@ -87,13 +87,13 @@ export function FeaturesStrip({ items = homeFeatures, className }: { items?: Fea
   );
 }
 
-export function QtyStepper({ value, onChange, size = "sm" }: { value: number; onChange: (n: number) => void; size?: "sm" | "lg" }) {
+export function QtyStepper({ value, onChange, size = "sm", className }: { value: number; onChange: (n: number) => void; size?: "sm" | "lg"; className?: string }) {
   const h = size === "lg" ? "h-12" : "h-8";
   return (
-    <div className={`inline-flex items-center rounded-lg border border-border bg-card ${h}`} dir="ltr">
-      <button type="button" aria-label="إنقاص" onClick={() => onChange(Math.max(1, value - 1))} className="flex h-full w-9 items-center justify-center text-brown hover:bg-secondary"><Minus className="h-4 w-4" /></button>
-      <span className={`min-w-8 text-center font-bold ${size === "lg" ? "w-14 text-lg" : ""}`}>{value}</span>
-      <button type="button" aria-label="زيادة" onClick={() => onChange(Math.min(99, value + 1))} className="flex h-full w-9 items-center justify-center text-brown hover:bg-secondary"><Plus className="h-4 w-4" /></button>
+    <div className={cn("inline-flex items-center overflow-hidden rounded-lg border border-border bg-card", h, className)} dir="ltr">
+      <button type="button" aria-label="إنقاص" onClick={() => onChange(Math.max(1, value - 1))} className="flex h-full w-9 items-center justify-center text-brown transition-colors hover:bg-secondary"><Minus className="h-4 w-4" /></button>
+      <span className={`min-w-8 text-center font-bold tabular-nums ${size === "lg" ? "w-14 text-lg" : "text-sm"}`}>{value}</span>
+      <button type="button" aria-label="زيادة" onClick={() => onChange(Math.min(99, value + 1))} className="flex h-full w-9 items-center justify-center text-brown transition-colors hover:bg-secondary"><Plus className="h-4 w-4" /></button>
     </div>
   );
 }

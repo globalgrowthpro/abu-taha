@@ -58,8 +58,8 @@ function ProductsPage() {
     <>
       <PageBanner image={img.bannerProducts} title="منتجاتنا" subtitle="حلويات شرقية وغربية بأجود المكونات" />
       <CategoryStrip active={cat} onSelect={(id) => navigate({ search: { q, cat: cat === id ? undefined : id } })} />
-      <div className="container-site grid gap-6 md:grid-cols-[1fr_260px]">
-        <div className="order-2 md:order-1">
+      <div className="container-site grid gap-6 md:grid-cols-[260px_1fr]">
+        <div className="order-2">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <form className="relative flex-1" onSubmit={(e) => { e.preventDefault(); navigate({ search: { cat, q: term.trim() || undefined } }); }}>
               <input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="ابحث في المنتجات..." aria-label="بحث" className="h-11 w-full rounded-xl border border-border bg-card px-4 pl-10 text-sm outline-none focus:ring-2 focus:ring-ring" />
@@ -76,7 +76,7 @@ function ProductsPage() {
           {eastern.length > 0 && <Group title="الحلويات الشرقية" items={eastern} />}
           {western.length > 0 && <Group title="الحلويات الغربية" items={western} />}
         </div>
-        <aside className="order-1 h-fit rounded-2xl border border-border bg-card p-5 shadow-card md:order-2">
+        <aside className="order-1 h-fit rounded-2xl border border-border bg-card p-5 shadow-card">
           <h3 className="mb-3 font-extrabold">السعر</h3>
           <Slider dir="rtl" min={0} max={MAX} step={10} value={price} onValueChange={(v) => setPrice(v as [number, number])} />
           <div className="mt-2 flex justify-between text-sm text-muted-foreground"><span>{price[0]} ج.م</span><span>{price[1]} ج.م</span></div>
@@ -105,7 +105,7 @@ function Group({ title, items }: { title: string; items: ReturnType<typeof useSt
   return (
     <section className="mb-8">
       <h2 className="mb-4 flex items-center gap-2 text-2xl font-extrabold"><span className="text-gold">◈</span>{title}</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map((p) => <ProductCard key={p.id} p={p} withQty />)}</div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <ProductCard key={p.id} p={p} withQty />)}</div>
     </section>
   );
 }

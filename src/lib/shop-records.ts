@@ -10,8 +10,35 @@ const text = z.string().trim().min(1, "أكمل الحقول المطلوبة").
 const number = z.coerce.number().finite().nonnegative("القيمة لا يمكن أن تكون سالبة");
 const image = z.string().trim().refine((v) => /^(https?:\/\/|\/)/.test(v), "رابط الصورة غير صحيح").default(img.mixed);
 const item = z.object({ productId: text, name: text, image, variant: text, unitPrice: number, qty: number.int().min(1).max(99) });
+const productSize = z.object({ id: text, name: text, note: z.string().trim().max(120), price: number.positive("سعر الحجم يجب أن يكون أكبر من صفر") });
+const productAddon = z.object({ id: text, name: text, price: number });
+const productSeo = z.object({
+  metaTitle: z.string().trim().max(120).optional(),
+  metaDescription: z.string().trim().max(320).optional(),
+  keywords: z.string().trim().max(300).optional(),
+  slug: z.string().trim().max(120).optional(),
+  canonicalUrl: z.string().trim().max(300).optional(),
+  ogImage: z.string().trim().max(300).optional(),
+  aiSummary: z.string().trim().max(500).optional(),
+  faqQuestion: z.string().trim().max(240).optional(),
+  faqAnswer: z.string().trim().max(500).optional(),
+}).optional();
 export const recordSchemas = {
-  products: z.object({ id: text, name: text, category: z.enum(["eastern", "kunafa", "basbousa", "gateau", "western", "biscuits", "offers"]), group: z.enum(["eastern", "western"]), unit: text, price: number.positive(), image, gallery: z.array(image).min(1), description: text, rating: number.max(5), reviews: number.int(), tags: z.array(z.enum(["best", "new", "offer"])), stock: number.int(), minStock: number.int(), sku: text, visible: z.boolean().optional(), applicationVisible: z.boolean().optional() }).passthrough(),
+  products: z.object({
+    id: text, name: text,
+    category: z.enum(["eastern", "kunafa", "basbousa", "gateau", "western", "biscuits", "offers"]),
+    group: z.enum(["eastern", "western"]),
+    unit: text, price: number.positive(), image, gallery: z.array(image).min(1),
+    description: text, rating: number.max(5), reviews: number.int(),
+    tags: z.array(z.string().trim().min(1).max(40)),
+    stock: number.int(), minStock: number.int(), sku: text,
+    sizes: z.array(productSize).optional(),
+    weights: z.array(text).optional(),
+    addons: z.array(productAddon).optional(),
+    seo: productSeo,
+    visible: z.boolean().optional(),
+    applicationVisible: z.boolean().optional(),
+  }).passthrough(),
   branches: z.object({ id: text, name: text, city: z.enum(["cairo", "giza"]), address: text, hours: text, phone: text, image, lat: z.coerce.number().finite().min(-90).max(90), lng: z.coerce.number().finite().min(-180).max(180), mapUrl: z.string().url().refine((v) => /^https?:\/\//.test(v), "استخدم رابط http أو https").optional() }).passthrough(),
   coupons: z.object({ code: text.regex(/^[A-Z0-9_-]+$/, "استخدم أحرفاً إنجليزية كبيرة وأرقاماً للكود"), title: text, description: text, type: z.enum(["percent", "fixed"]), value: number.positive(), minOrder: number, expires: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "اختر تاريخاً صحيحاً").refine((v) => !Number.isNaN(Date.parse(v)), "التاريخ غير صحيح"), image }).passthrough().refine((v) => v.type !== "percent" || v.value <= 100, "النسبة لا تتجاوز 100%"),
   customers: z.object({ id: text, name: text, phone: text, city: text, orders: number.int(), spent: number }).passthrough(),

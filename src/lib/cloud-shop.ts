@@ -15,12 +15,15 @@ const seed = (): Records => ({
   orders: seedOrders.map((r) => ({ ...r, archived: false })),
 });
 
+const normalizeAssetUrls = (raw: string) =>
+  raw.replace(/\/__l5e\/assets-v1\/[^/"']+\/([^/"']+)/g, "/images/$1");
+
 export function useCloudShop() {
   const [records, setRecords] = useState<Records>(seed);
   const [audit, setAudit] = useState<AuditRow[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    try { const raw = localStorage.getItem(KEY); if (raw) { const saved = JSON.parse(raw) as { records: Records; audit: AuditRow[] }; setRecords({ ...seed(), ...saved.records }); setAudit(saved.audit ?? []); } } catch { /* ignore */ }
+    try { const raw = localStorage.getItem(KEY); if (raw) { const saved = JSON.parse(normalizeAssetUrls(raw)) as { records: Records; audit: AuditRow[] }; setRecords({ ...seed(), ...saved.records }); setAudit(saved.audit ?? []); } } catch { /* ignore */ }
     setLoaded(true);
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify({ records, audit })); }, [records, audit, loaded]);
