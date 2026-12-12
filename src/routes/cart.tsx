@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Banknote, Check, CheckCircle2, CreditCard, Lock, MapPin, ShoppingBag, Trash2, User, Wallet } from "lucide-react";
+import { Banknote, Check, CheckCircle2, CreditCard, Lock, MapPin, ReceiptText, ShoppingBag, Trash2, User, Wallet } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Price, QtyStepper } from "@/components/site/Shared";
-import { applyCoupon, branches, DELIVERY_FEE, type Order } from "@/lib/data";
+import { applyCoupon, branches, DELIVERY_FEE, paymentLabels, statusLabels, type Order } from "@/lib/data";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/cart")({
@@ -13,6 +13,8 @@ export const Route = createFileRoute("/cart")({
       { name: "description", content: "راجع سلتك وأكمل طلبك من أبو طه للحلويات بخطوات بسيطة." },
       { property: "og:title", content: "إتمام الطلب | أبو طه" },
       { property: "og:description", content: "أكمل طلبك من أبو طه بخطوات بسيطة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CartPage,
@@ -72,16 +74,79 @@ function CartPage() {
 
   if (step === 3 && order) {
     return (
-      <div className="container-site py-8"><Stepper step={4} />
-        <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-border bg-card p-8 text-center shadow-card">
-          <CheckCircle2 className="mx-auto h-16 w-16 text-success" />
-          <h1 className="mt-4 text-2xl font-extrabold">تم تأكيد طلبك بنجاح</h1>
-          <p className="mt-2 text-muted-foreground">رقم الطلب</p>
-          <p className="text-3xl font-extrabold text-gold">#{order.id}</p>
-          <p className="mt-2 text-sm">الحالة: <b>جديد</b> — سنتواصل معك قريباً لتأكيد الطلب.</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="brown" className="h-11 flex-1"><Link to="/orders/$id" params={{ id: order.id }}>تتبع الطلب</Link></Button>
-            <Button asChild variant="cream" className="h-11 flex-1"><Link to="/products" search={{ q: undefined, cat: undefined }}>متابعة التسوق</Link></Button>
+      <div className="container-site py-6 md:py-8"><Stepper step={4} />
+        <div className="mx-auto mt-8 max-w-3xl">
+          <div className="mb-6 text-center" role="status">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-success" strokeWidth={1.5} />
+            <h1 className="mt-3 text-2xl font-extrabold md:text-3xl">تم تأكيد طلبك بنجاح</h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">شكراً لاختيارك أبو طه. سنتواصل معك قريباً لتأكيد تفاصيل الطلب.</p>
+          </div>
+          <article aria-label="إيصال الطلب" className="overflow-hidden rounded-2xl border border-border border-t-4 border-t-gold bg-card shadow-card">
+            <header className="flex flex-wrap items-center justify-between gap-4 bg-secondary/50 px-5 py-6 sm:px-8">
+              <div>
+                <p className="text-2xl font-extrabold text-brown">أبو طه <span className="text-sm font-semibold text-muted-foreground">للحلويات</span></p>
+                <h2 className="mt-1 flex items-center gap-2 text-sm font-semibold text-muted-foreground"><ReceiptText className="h-4 w-4 text-gold" /> إيصال الطلب</h2>
+              </div>
+              <div className="text-end">
+                <p className="text-xs text-muted-foreground">رقم الطلب</p>
+                <p className="mt-1 text-2xl font-extrabold tracking-wide text-brown" dir="ltr">#{order.id}</p>
+                <time dateTime={order.createdAt} className="mt-1 block text-xs text-muted-foreground">{new Date(order.createdAt).toLocaleString("ar-EG", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>
+              </div>
+            </header>
+            <div className="px-5 sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-border py-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-secondary px-3 py-1.5 text-xs font-bold text-brown"><Check className="h-3.5 w-3.5" /> حالة الطلب: {statusLabels[order.status]}</span>
+                <span className="text-xs text-muted-foreground">يرجى الاحتفاظ برقم الطلب للمتابعة</span>
+              </div>
+              <div className="grid gap-5 border-b border-dashed border-border py-5 text-sm sm:grid-cols-2">
+                <section aria-label="بيانات العميل">
+                  <h3 className="mb-2 flex items-center gap-2 font-bold text-brown"><User className="h-4 w-4 text-gold" /> بيانات العميل</h3>
+                  <p className="font-semibold">{order.customer}</p>
+                  <p className="mt-1 text-muted-foreground"><bdi dir="ltr">{order.phone}</bdi></p>
+                  {order.email && <p className="mt-1 break-all text-muted-foreground"><bdi dir="ltr">{order.email}</bdi></p>}
+                </section>
+                <section aria-label="عنوان التوصيل">
+                  <h3 className="mb-2 flex items-center gap-2 font-bold text-brown"><MapPin className="h-4 w-4 text-gold" /> عنوان التوصيل</h3>
+                  <p className="break-words leading-6">{order.address}</p>
+                  <p className="text-muted-foreground">{order.area}، {order.governorate}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">الفرع: {order.branch}</p>
+                </section>
+              </div>
+              <section aria-label="تفاصيل الأصناف" className="py-5">
+                <h3 className="mb-4 font-bold text-brown">تفاصيل الطلب</h3>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 rounded-lg bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground"><span>الصنف / الكمية</span><span>الإجمالي</span></div>
+                <ul className="divide-y divide-border">
+                  {order.items.map((item, index) => (
+                    <li key={`${item.productId}-${index}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 px-3 py-4">
+                      <div className="min-w-0">
+                        <p className="break-words text-sm font-bold">{item.name}</p>
+                        {item.variant && <p className="mt-1 break-words text-xs text-muted-foreground">{item.variant}</p>}
+                        <p className="mt-1 text-xs text-muted-foreground">{item.qty} × {item.unitPrice.toLocaleString("en-US")} ج.م</p>
+                      </div>
+                      <span className="whitespace-nowrap text-sm font-bold tabular-nums">{(item.unitPrice * item.qty).toLocaleString("en-US")} ج.م</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <div className="grid gap-5 border-t border-dashed border-border py-5 sm:grid-cols-2">
+                <div>
+                  <h3 className="flex items-center gap-2 text-sm font-bold text-brown"><Wallet className="h-4 w-4 text-gold" /> طريقة الدفع</h3>
+                  <p className="mt-2 text-sm">{paymentLabels[order.payment]}</p>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">هذا إيصال طلب، وليس تأكيداً لسداد المبلغ.</p>
+                </div>
+                <dl className="space-y-2 text-sm">
+                  <Row k="المجموع الفرعي" v={order.subtotal} />
+                  <Row k="رسوم التوصيل" v={order.delivery} />
+                  {order.discount > 0 && <Row k="الخصم" v={-order.discount} />}
+                  <div className="flex items-center justify-between gap-3 rounded-xl bg-secondary px-4 py-3"><dt className="font-extrabold text-brown">الإجمالي</dt><dd className="whitespace-nowrap text-lg font-extrabold tabular-nums text-brown">{order.total.toLocaleString("en-US")} ج.م</dd></div>
+                </dl>
+              </div>
+            </div>
+            <footer className="border-t border-dashed border-border px-5 py-4 text-center text-xs text-muted-foreground">صُنع بكل حب، ليصل إليك بأجود مذاق — أبو طه للحلويات</footer>
+          </article>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Button asChild variant="brown" className="h-12 flex-1"><Link to="/orders/$id" params={{ id: order.id }}>تتبع الطلب</Link></Button>
+            <Button asChild variant="cream" className="h-12 flex-1"><Link to="/products" search={{ q: undefined, cat: undefined }}>متابعة التسوق</Link></Button>
           </div>
         </div>
       </div>
